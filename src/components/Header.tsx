@@ -24,9 +24,9 @@ export const Header: React.FC = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2 shrink-0">
             <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-full flex items-center justify-center shadow-sm">
-              <span className="text-primary-foreground font-playfair font-bold text-sm">K</span>
+              <span className="text-primary-foreground font-playfair font-bold text-sm">HC</span>
             </div>
-            <span className="font-playfair font-bold text-xl text-foreground">KAJIM</span>
+            <span className="font-playfair font-bold text-xl text-foreground">HC WATCHES</span>
           </Link>
 
           {/* Desktop Navigation */}

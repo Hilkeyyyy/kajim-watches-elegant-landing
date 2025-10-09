@@ -127,11 +127,11 @@ const Auth = () => {
         <Card className="shadow-2xl border-0 bg-gradient-to-br from-card/95 to-card/80 backdrop-blur-xl">
           <CardHeader className="text-center space-y-4 pb-8">
             <div className="mx-auto w-16 h-16 bg-gradient-to-br from-primary to-accent rounded-2xl flex items-center justify-center shadow-lg">
-              <span className="text-white font-bold text-2xl">K</span>
+              <span className="text-white font-bold text-2xl">HC</span>
             </div>
             <div className="space-y-2">
               <CardTitle className="font-serif text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                KAJIM RELÓGIOS
+                HC WATCHES
               </CardTitle>
               <CardDescription className="text-base text-muted-foreground">
                 Acesse sua conta administrativa ou crie uma nova

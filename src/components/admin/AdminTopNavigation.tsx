@@ -76,10 +76,10 @@ export const AdminTopNavigation = () => {
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-gradient-to-br from-primary to-accent rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-sm">K</span>
+                <span className="text-white font-bold text-sm">HC</span>
               </div>
               <div className="hidden sm:block">
-                <h1 className="font-bold text-foreground">KAJIM Admin</h1>
+                <h1 className="font-bold text-foreground">HC WATCHES Admin</h1>
                 <p className="text-xs text-muted-foreground">Painel Administrativo</p>
               </div>
             </div>

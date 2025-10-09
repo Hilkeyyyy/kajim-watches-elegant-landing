@@ -62,16 +62,16 @@ const convertSupabaseData = (data: any): SiteSettings => {
 };
 
 const defaultSettings: SiteSettings = {
-  site_title: 'KAJIM RELÓGIOS',
-  hero_title: 'KAJIM RELÓGIOS',
+  site_title: 'HC WATCHES',
+  hero_title: 'HC WATCHES',
   hero_subtitle: 'Precisão. Estilo. Exclusividade.',
   hero_image_url: '',
   hero_background_image_url: '',
   hero_watch_image_url: '',
   enable_hero_background_blur: false,
-  footer_text: 'KAJIM RELÓGIOS - Todos os direitos reservados.',
-  about_text: 'KAJIM WATCHES é uma combinação entre precisão, elegância e acessibilidade. Relógios 100% originais com garantia.',
-  contact_info: 'Telefone: (86) 9 8838-8124\nE-mail: contato@kajim.com.br',
+  footer_text: 'HC WATCHES - Todos os direitos reservados.',
+  about_text: 'HC WATCHES é uma combinação entre precisão, elegância e acessibilidade. Relógios 100% originais com garantia.',
+  contact_info: 'Telefone: (86) 9 8838-8124\nE-mail: contato@hcwatches.com.br',
   additional_info: 'Cada peça é cuidadosamente selecionada para oferecer a você a experiência de luxo que merece.',
   hero_gallery: [],
   mid_banners: [],
@@ -114,7 +114,7 @@ const defaultSettings: SiteSettings = {
   },
   footer_contact_info: {
     phone: '(86) 9 8838-8124',
-    email: 'contato@kajim.com.br',
+    email: 'contato@hcwatches.com.br',
     address: 'Landing pages personalizadas para cada cliente'
   },
   footer_custom_links: [

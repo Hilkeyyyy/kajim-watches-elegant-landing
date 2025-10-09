@@ -1,4 +1,4 @@
-# Guia de Segurança - KAJIM RELÓGIOS
+# Guia de Segurança - HC WATCHES
 
 ## 📋 Status de Segurança Atual
 
@@ -91,7 +91,7 @@ Acesse o painel do Supabase em: https://supabase.com/dashboard/project/nhzrqjlya
 ## 📞 Contato de Segurança
 
 Para reportar vulnerabilidades:
-- Email: security@kajim.com.br
+- Email: security@hcwatches.com.br
 - Criar issue no repositório (para problemas não críticos)
 
 ---

@@ -26,22 +26,22 @@ const AboutSection = () => {
         
         if (data && data.length > 0) {
           setAboutContent({
-            title: data[0].title || 'Sobre KAJIM',
-            body: data[0].body || settings.about_text || 'KAJIM WATCHES é uma combinação entre precisão, elegância e acessibilidade. Relógios 100% originais com garantia.'
+            title: data[0].title || 'Sobre HC WATCHES',
+            body: data[0].body || settings.about_text || 'HC WATCHES é uma combinação entre precisão, elegância e acessibilidade. Relógios 100% originais com garantia.'
           });
         } else {
           // Fallback to settings
           setAboutContent({
-            title: 'Sobre KAJIM',
-            body: settings.about_text || 'KAJIM WATCHES é uma combinação entre precisão, elegância e acessibilidade. Relógios 100% originais com garantia.'
+            title: 'Sobre HC WATCHES',
+            body: settings.about_text || 'HC WATCHES é uma combinação entre precisão, elegância e acessibilidade. Relógios 100% originais com garantia.'
           });
         }
       } catch (error) {
         console.error('Error fetching about content:', error);
         // Fallback to settings
         setAboutContent({
-          title: 'Sobre KAJIM',
-          body: settings.about_text || 'KAJIM WATCHES é uma combinação entre precisão, elegância e acessibilidade. Relógios 100% originais com garantia.'
+          title: 'Sobre HC WATCHES',
+          body: settings.about_text || 'HC WATCHES é uma combinação entre precisão, elegância e acessibilidade. Relógios 100% originais com garantia.'
         });
       }
     };
@@ -69,7 +69,7 @@ const AboutSection = () => {
           {/* Text Content */}
           <div className="text-center lg:text-left order-2 lg:order-1">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-playfair font-bold mb-8 tracking-wide">
-              {aboutContent?.title || 'Sobre KAJIM'}
+              {aboutContent?.title || 'Sobre HC WATCHES'}
             </h2>
             
             <div className="space-y-6 mb-12">
@@ -124,7 +124,7 @@ const AboutSection = () => {
               <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-3xl blur-2xl"></div>
               <img 
                 src={watchDetails} 
-                alt="KAJIM Luxury Watch Details" 
+                alt="HC WATCHES Luxury Watch Details" 
                 className="relative w-full h-auto rounded-3xl shadow-2xl transform hover:scale-105 transition-transform duration-700"
               />
             </div>

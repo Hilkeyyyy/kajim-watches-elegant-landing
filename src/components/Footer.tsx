@@ -46,7 +46,7 @@ const Footer = () => {
               <div className="absolute inset-0 bg-gradient-to-r from-green-400/20 to-emerald-400/20 rounded-2xl blur-sm group-hover:blur-md transition-all duration-500" />
               <MessageCircle className="h-8 w-8 text-white relative z-10 drop-shadow-lg" />
               <div className="absolute -top-14 left-1/2 transform -translate-x-1/2 bg-black/90 text-white text-sm py-2 px-4 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap shadow-xl border border-green-500/20">
-                <span className="font-semibold">WhatsApp KAJIM</span>
+                <span className="font-semibold">WhatsApp HC WATCHES</span>
                 <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-black/90"></div>
               </div>
             </button>
@@ -62,7 +62,7 @@ const Footer = () => {
                 <div className="absolute inset-0 bg-gradient-to-r from-purple-400/20 to-rose-400/20 rounded-2xl blur-sm group-hover:blur-md transition-all duration-500" />
                 <Instagram className="h-8 w-8 text-white relative z-10 drop-shadow-lg" />
                 <div className="absolute -top-14 left-1/2 transform -translate-x-1/2 bg-black/90 text-white text-sm py-2 px-4 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap shadow-xl border border-purple-500/20">
-                  <span className="font-semibold">Instagram KAJIM</span>
+                  <span className="font-semibold">Instagram HC WATCHES</span>
                   <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-black/90"></div>
                 </div>
               </a>

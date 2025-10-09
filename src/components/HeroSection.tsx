@@ -22,8 +22,8 @@ const HeroSection = () => {
 
   // Parse hero title to separate words
   const titleParts = settings.hero_title.split(' ');
-  const firstWord = titleParts[0] || 'RELÓGIOS';
-  const secondWord = titleParts[1] || 'KAJIM';
+  const firstWord = titleParts[0] || 'HC';
+  const secondWord = titleParts[1] || 'WATCHES';
 
   const heroImageUrl = settings.hero_watch_image_url || settings.hero_image_url || heroWatch;
   const backgroundImageUrl = settings.hero_background_image_url;
@@ -82,7 +82,7 @@ const HeroSection = () => {
         <div className="relative">
           <img 
             src={heroImageUrl} 
-            alt="KAJIM Luxury Watch" 
+            alt="HC WATCHES Luxury Watch" 
             className="w-full h-auto object-contain drop-shadow-2xl transform hover:scale-105 transition-transform duration-500 rounded-2xl md:rounded-none"
           />
         </div>

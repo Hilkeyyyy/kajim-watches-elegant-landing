@@ -18,7 +18,7 @@ export const Warranty = () => {
   }, []);
 
   useEffect(() => {
-    document.title = `${content.title} | KAJIM`;
+    document.title = `${content.title} | HC WATCHES`;
   }, [content.title]);
 
   return (

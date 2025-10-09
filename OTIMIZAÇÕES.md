@@ -1,4 +1,4 @@
-# Otimizações Implementadas na Aplicação KAJIM
+# Otimizações Implementadas na Aplicação HC WATCHES
 
 ## ✅ **Fase 1 - Correções Críticas** (CONCLUÍDA)
 

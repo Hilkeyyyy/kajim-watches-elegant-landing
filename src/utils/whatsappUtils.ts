@@ -62,7 +62,7 @@ export const generateProductWhatsAppMessage = async (product: any): Promise<stri
   const price = typeof product.price === 'number' ? product.price : parsePrice(product.price);
   const brandName = product.brand ? product.brand.toUpperCase() : 'A DEFINIR';
 
-  const message = `KAJIM RELOGIOS
+  const message = `HC WATCHES
 
 CONSULTA DE PRODUTO
 
@@ -156,7 +156,7 @@ export const generateCartWhatsAppMessage = async (cartItems: any[], totalItems: 
   const computedTotalValue = enrichedItems.reduce((sum, it) => sum + it.subtotal, 0);
 
   // Mensagem formatada conforme especificação
-  const message = `KAJIM RELOGIOS
+  const message = `HC WATCHES
 
 CONSULTA DE ORCAMENTO
 

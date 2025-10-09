@@ -106,7 +106,7 @@ export function AdminHeader() {
           <div className="flex items-center gap-6">
             <Link to="/admin" className="flex items-center gap-2">
               <Store className="h-6 w-6 text-primary" />
-              <span className="font-bold text-lg">KAJIM Admin</span>
+              <span className="font-bold text-lg">HC WATCHES Admin</span>
             </Link>
             
             <nav className="hidden md:flex items-center gap-4">

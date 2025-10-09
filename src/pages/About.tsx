@@ -13,9 +13,9 @@ export const About = () => {
       if (!error && data && data.length > 0) {
         const row = data[0];
         setContent({ title: row.title || 'Sobre Nós', body: row.body || '', extra: row.extra || {} });
-        document.title = `${row.title || 'Sobre Nós'} | KAJIM`;
+        document.title = `${row.title || 'Sobre Nós'} | HC WATCHES`;
       } else {
-        document.title = 'Sobre Nós | KAJIM';
+        document.title = 'Sobre Nós | HC WATCHES';
       }
     };
     fetchContent();
@@ -65,11 +65,11 @@ export const About = () => {
             </div>
             
             <h2 className="text-3xl md:text-4xl font-bold text-foreground leading-tight">
-              KAJIM RELÓGIOS
+              HC WATCHES
             </h2>
             
             <div className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto whitespace-pre-wrap">
-              {content.body || 'KAJIM WATCHES é uma combinação entre precisão, elegância e acessibilidade. Relógios 100% originais com garantia.'}
+              {content.body || 'HC WATCHES é uma combinação entre precisão, elegância e acessibilidade. Relógios 100% originais com garantia.'}
             </div>
           </div>
 

@@ -189,7 +189,7 @@ const FooterEditor = () => {
                   type="email"
                   value={contactInfo.email || ''}
                   onChange={(e) => handleContactChange('email', e.target.value)}
-                  placeholder="contato@kajim.com.br"
+                  placeholder="contato@hcwatches.com.br"
                 />
               </div>
               
@@ -229,7 +229,7 @@ const FooterEditor = () => {
                   id="instagram"
                   value={socialLinks.instagram || ''}
                   onChange={(e) => handleSocialChange('instagram', e.target.value)}
-                  placeholder="https://instagram.com/kajimrelogios"
+                  placeholder="https://instagram.com/hcwatches"
                 />
               </div>
               
@@ -239,7 +239,7 @@ const FooterEditor = () => {
                   id="facebook"
                   value={socialLinks.facebook || ''}
                   onChange={(e) => handleSocialChange('facebook', e.target.value)}
-                  placeholder="https://facebook.com/kajimrelogios"
+                  placeholder="https://facebook.com/hcwatches"
                 />
               </div>
               
@@ -249,7 +249,7 @@ const FooterEditor = () => {
                   id="twitter"
                   value={socialLinks.twitter || ''}
                   onChange={(e) => handleSocialChange('twitter', e.target.value)}
-                  placeholder="https://twitter.com/kajimrelogios"
+                  placeholder="https://twitter.com/hcwatches"
                 />
               </div>
             </CardContent>
