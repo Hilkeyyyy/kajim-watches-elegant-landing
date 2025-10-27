@@ -1,29 +1,86 @@
 # Guia de Segurança - HC WATCHES
 
+## 🚨 VULNERABILIDADES CRÍTICAS DETECTADAS
+
+### ⚠️ AÇÃO IMEDIATA NECESSÁRIA
+
+O sistema detectou **3 vulnerabilidades críticas** que precisam ser corrigidas no Supabase Dashboard:
+
+---
+
+## 🔴 1. OTP Expiry (24h) - **CRÍTICO**
+
+**Problema:** Tempo de expiração do OTP está configurado para 24 horas, permitindo janela muito grande para ataques.
+
+**Solução:**
+1. Acesse: [Authentication Settings](https://supabase.com/dashboard/project/nhzrqjlyaqxdjfnxuhht/auth/providers)
+2. Navegue até: **Authentication → Settings → Auth**
+3. Encontre: **OTP Expiry Time**
+4. **Altere de 86400s (24h) para 900s (15 min) ou no máximo 1800s (30 min)**
+5. Clique em **Save**
+
+**Impacto:** Reduz significativamente a janela de tempo para interceptação de códigos OTP.
+
+---
+
+## 🔴 2. Proteção contra Senhas Vazadas - **CRÍTICO**
+
+**Problema:** Sistema não está verificando se senhas foram expostas em vazamentos conhecidos.
+
+**Solução:**
+1. Acesse: [Password Security](https://supabase.com/dashboard/project/nhzrqjlyaqxdjfnxuhht/auth/providers)
+2. Navegue até: **Authentication → Settings → Password Security**
+3. **Habilite: "Leaked Password Protection"**
+4. Configure verificação contra base de dados de senhas comprometidas
+5. Clique em **Save**
+
+**Impacto:** Impede que usuários usem senhas que já foram expostas publicamente em vazamentos.
+
+---
+
+## 🟡 3. PostgreSQL Versão - **REQUER ATUALIZAÇÃO**
+
+**Problema:** Patches de segurança disponíveis para PostgreSQL não foram aplicados.
+
+**Solução:**
+1. Acesse: [Infrastructure Settings](https://supabase.com/dashboard/project/nhzrqjlyaqxdjfnxuhht/settings/general)
+2. Navegue até: **Settings → General → Infrastructure**
+3. Verifique a versão atual do PostgreSQL
+4. Se houver atualizações disponíveis, clique em **Upgrade**
+5. **Atenção:** Agende a atualização em horário de baixo tráfego
+
+**Impacto:** Fecha vulnerabilidades conhecidas e melhora performance.
+
+---
+
 ## 📋 Status de Segurança Atual
 
 ### ✅ Implementado e Seguro
 - **Autenticação unificada** via Supabase Auth com AuthContext
 - **RLS (Row Level Security)** ativo em todas as tabelas críticas
 - **Funções de verificação de permissão** (`is_admin`, `is_super_admin`)
-- **Sanitização de HTML** contra ataques XSS
+- **Sanitização de HTML** contra ataques XSS (DOMPurify)
 - **Busca parametrizada** contra injeção SQL
 - **Logs de auditoria** para ações administrativas
 - **Logs de segurança** para tentativas de acesso não autorizado
+- **Validação de arquivos** com tipos MIME permitidos
+- **Rate limiting** no código (falta configurar no Supabase)
 
-### ⚠️ Configurações Recomendadas do Supabase Auth
+### ⚠️ Configurações Adicionais Recomendadas
 
-Acesse o painel do Supabase em: https://supabase.com/dashboard/project/nhzrqjlyaqxdjfnxuhht/auth/providers
+#### Rate Limiting (Supabase Dashboard)
+1. Acesse: [Rate Limits](https://supabase.com/dashboard/project/nhzrqjlyaqxdjfnxuhht/auth/rate-limits)
+2. Configure limites para:
+   - **Email Signup**: 5 tentativas por hora por IP
+   - **Email Login**: 10 tentativas por hora por IP
+   - **Password Reset**: 3 tentativas por hora por email
+   - **OTP Requests**: 5 tentativas por hora por número
 
-#### Configurações Críticas:
-1. **OTP Expiry Time**: Alterar de 86400s (24h) para 3600s (1h)
-2. **Password Protection**: Habilitar "Leaked Password Protection"
-3. **Rate Limiting**: Configurar limites para signup/signin
-4. **Email Confirm**: Manter habilitado para produção
-
-#### Configurações de Email:
-- **Redirect URLs**: Adicionar domínios de produção
-- **Site URL**: Configurar URL principal do site
+#### Configurações de Email
+1. Acesse: [URL Configuration](https://supabase.com/dashboard/project/nhzrqjlyaqxdjfnxuhht/auth/url-configuration)
+2. Configure:
+   - **Site URL**: URL principal do site em produção
+   - **Redirect URLs**: Adicione todas as URLs permitidas (produção, staging, localhost)
 
 ### 🔒 Políticas RLS Implementadas
 
