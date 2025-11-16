@@ -19,7 +19,7 @@ export type Database = {
           action_type: string
           created_at: string | null
           id: string
-          ip_address: unknown | null
+          ip_address: unknown
           new_values: Json | null
           old_values: Json | null
           record_id: string | null
@@ -32,7 +32,7 @@ export type Database = {
           action_type: string
           created_at?: string | null
           id?: string
-          ip_address?: unknown | null
+          ip_address?: unknown
           new_values?: Json | null
           old_values?: Json | null
           record_id?: string | null
@@ -45,7 +45,7 @@ export type Database = {
           action_type?: string
           created_at?: string | null
           id?: string
-          ip_address?: unknown | null
+          ip_address?: unknown
           new_values?: Json | null
           old_values?: Json | null
           record_id?: string | null
@@ -53,6 +53,39 @@ export type Database = {
           timestamp?: string | null
           user_agent?: string | null
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      auth_rate_limit: {
+        Row: {
+          attempt_type: string
+          attempts_count: number | null
+          blocked_until: string | null
+          created_at: string | null
+          id: string
+          ip_address: unknown
+          updated_at: string | null
+          window_start: string | null
+        }
+        Insert: {
+          attempt_type: string
+          attempts_count?: number | null
+          blocked_until?: string | null
+          created_at?: string | null
+          id?: string
+          ip_address: unknown
+          updated_at?: string | null
+          window_start?: string | null
+        }
+        Update: {
+          attempt_type?: string
+          attempts_count?: number | null
+          blocked_until?: string | null
+          created_at?: string | null
+          id?: string
+          ip_address?: unknown
+          updated_at?: string | null
+          window_start?: string | null
         }
         Relationships: []
       }
@@ -603,7 +636,7 @@ export type Database = {
           details: Json | null
           event_type: string
           id: string
-          ip_address: unknown | null
+          ip_address: unknown
           severity: string | null
           user_agent: string | null
           user_id: string | null
@@ -613,7 +646,7 @@ export type Database = {
           details?: Json | null
           event_type: string
           id?: string
-          ip_address?: unknown | null
+          ip_address?: unknown
           severity?: string | null
           user_agent?: string | null
           user_id?: string | null
@@ -623,7 +656,7 @@ export type Database = {
           details?: Json | null
           event_type?: string
           id?: string
-          ip_address?: unknown | null
+          ip_address?: unknown
           severity?: string | null
           user_agent?: string | null
           user_id?: string | null
@@ -719,10 +752,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      generate_whatsapp_link: {
-        Args: { cart_data: Json }
-        Returns: string
-      }
+      generate_whatsapp_link: { Args: { cart_data: Json }; Returns: string }
       get_content_block_public: {
         Args: { p_content_key: string }
         Returns: {
@@ -735,7 +765,7 @@ export type Database = {
         }[]
       }
       get_site_settings_public: {
-        Args: Record<PropertyKey, never>
+        Args: never
         Returns: {
           about_text: string
           additional_info: string
@@ -762,7 +792,7 @@ export type Database = {
         }[]
       }
       get_site_settings_public_secure: {
-        Args: Record<PropertyKey, never>
+        Args: never
         Returns: {
           about_text: string
           editable_sections: Json
@@ -783,14 +813,8 @@ export type Database = {
           site_title: string
         }[]
       }
-      is_admin: {
-        Args: { user_id: string }
-        Returns: boolean
-      }
-      is_super_admin: {
-        Args: { user_id: string }
-        Returns: boolean
-      }
+      is_admin: { Args: { user_id: string }; Returns: boolean }
+      is_super_admin: { Args: { user_id: string }; Returns: boolean }
       log_admin_action: {
         Args: {
           action_type: string
@@ -800,7 +824,20 @@ export type Database = {
         }
         Returns: undefined
       }
+      log_admin_action_enhanced: {
+        Args: {
+          action_type: string
+          details?: Json
+          record_id: string
+          table_name: string
+        }
+        Returns: undefined
+      }
       log_security_event: {
+        Args: { p_details?: Json; p_event_type: string; p_severity?: string }
+        Returns: undefined
+      }
+      log_security_event_enhanced: {
         Args: { p_details?: Json; p_event_type: string; p_severity?: string }
         Returns: undefined
       }
@@ -842,6 +879,12 @@ export type Database = {
           title: string | null
           updated_at: string
         }
+        SetofOptions: {
+          from: "*"
+          to: "content_blocks"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       upsert_site_settings: {
         Args: { new_settings: Json }
@@ -871,6 +914,12 @@ export type Database = {
           site_title: string | null
           social_links: Json | null
           updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "site_settings"
+          isOneToOne: true
+          isSetofReturn: false
         }
       }
     }
