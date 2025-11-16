@@ -776,6 +776,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_user_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: undefined
+      }
       generate_whatsapp_link: { Args: { cart_data: Json }; Returns: string }
       get_content_block_public: {
         Args: { p_content_key: string }
@@ -870,6 +877,13 @@ export type Database = {
       }
       log_security_event_enhanced: {
         Args: { p_details?: Json; p_event_type: string; p_severity?: string }
+        Returns: undefined
+      }
+      remove_user_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
         Returns: undefined
       }
       search_products_json: {
