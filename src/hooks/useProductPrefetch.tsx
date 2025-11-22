@@ -14,10 +14,10 @@ export const useProductPrefetch = () => {
     }
   }, []);
 
-  // Prefetch automático no mount
+  // Prefetch automático no mount com delay maior
   useEffect(() => {
-    // Delay pequeno para não afetar o carregamento inicial
-    const timer = setTimeout(prefetchProducts, 100);
+    // Delay maior para não afetar o carregamento inicial
+    const timer = setTimeout(prefetchProducts, 2000);
     return () => clearTimeout(timer);
   }, [prefetchProducts]);
 
