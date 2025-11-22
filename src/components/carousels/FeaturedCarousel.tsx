@@ -77,6 +77,8 @@ export const FeaturedCarousel = () => {
           opts={{
             align: "start",
             loop: true,
+            skipSnaps: false,
+            dragFree: false,
           }}
           className="w-full"
         >

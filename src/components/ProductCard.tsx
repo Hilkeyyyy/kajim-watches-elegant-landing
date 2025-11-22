@@ -58,7 +58,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onProductClic
   const isOfferActive = product.original_price && parseFloat(product.original_price.toString()) > parseFloat(product.price.toString());
 
   return (
-    <Card className="group relative w-full max-w-full mx-auto bg-gradient-to-br from-background to-background/95 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-700 hover:scale-[1.03] hover:-translate-y-2 overflow-hidden border border-border/30 backdrop-blur-sm touch-pan-y"
+    <Card className="group relative w-full max-w-full mx-auto bg-background rounded-2xl shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden border border-border/30 will-change-auto"
           style={{
             touchAction: 'pan-y',
             WebkitTouchCallout: 'none',
@@ -77,23 +77,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onProductClic
           <img
             src={mainImage}
             alt={`${product.brand} ${product.name}`}
-            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-110"
+            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
             loading="lazy"
             decoding="async"
           />
-          
-          {/* Overlay elegante multicamadas */}
-          <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/30 via-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-700"></div>
-          <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-primary/10 via-transparent to-accent/10 opacity-0 group-hover:opacity-70 transition-all duration-500"></div>
-          
-          {/* Indicador de zoom sutil */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none">
-            <div className="bg-white/20 backdrop-blur-lg rounded-full p-3 border border-white/30 shadow-xl">
-              <div className="w-6 h-6 border-2 border-white rounded-full relative">
-                <div className="absolute -top-1 -right-1 w-3 h-3 border-2 border-white rounded-full rotate-45 transform translate-x-1 translate-y-1"></div>
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Badge de Oferta - estilização condicional */}
@@ -111,13 +98,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onProductClic
           </div>
         )}
 
-        {/* Coração de Favorito - Premium Glass Effect */}
+        {/* Coração de Favorito */}
         <div className="absolute top-4 right-4 z-10">
           <FavoriteButton 
             productId={product.id} 
             productName={product.name}
             size="md"
-            className="bg-white/25 backdrop-blur-2xl hover:bg-white/40 shadow-2xl border border-white/40 rounded-2xl w-12 h-12 lg:w-14 lg:h-14 transition-all duration-500 hover:scale-110 hover:rotate-3"
+            className="bg-white/30 backdrop-blur-sm hover:bg-white/50 shadow-lg border border-white/40 rounded-xl w-11 h-11 lg:w-12 lg:h-12 transition-colors duration-200"
           />
         </div>
 
@@ -134,11 +121,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onProductClic
           </div>
         </div>
 
-        {/* Ícone de Carrinho Flutuante - Design premium */}
+        {/* Ícone de Carrinho Flutuante */}
         <div className="absolute bottom-4 left-4 z-10">
           <button
             onClick={handleQuickAddToCart}
-            className="bg-gradient-to-r from-primary to-primary/90 text-primary-foreground hover:from-primary/90 hover:to-primary p-3 rounded-2xl shadow-xl transition-all duration-500 hover:scale-110 hover:-rotate-3 border border-primary/30 backdrop-blur-sm"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 p-2.5 rounded-xl shadow-md transition-colors duration-200 border border-primary/30"
             title="Adicionar ao carrinho"
           >
             <ShoppingCart className="w-5 h-5" />
@@ -146,8 +133,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onProductClic
         </div>
       </div>
 
-      {/* Área de Informações - Layout sofisticado premium */}
-      <CardContent className="p-4 lg:p-5 space-y-3 bg-gradient-to-t from-muted/10 to-transparent">
+      {/* Área de Informações */}
+      <CardContent className="p-4 lg:p-5 space-y-3">
         {/* Marca e Badges - Design luxuoso responsivo */}
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] mb-1 px-2 py-0.5 sm:px-3 sm:py-1 rounded-full border border-foreground/30 bg-transparent text-foreground backdrop-blur-sm whitespace-nowrap">
@@ -202,12 +189,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onProductClic
           </>)}
         </p>
 
-        {/* Botão Ver Detalhes - Design premium */}
+        {/* Botão Ver Detalhes */}
         <div className="pt-4">
           <Button
             variant="outline"
             size="lg"
-            className="w-full h-14 text-lg font-bold bg-gradient-to-r from-background to-muted/50 border-2 border-primary/30 hover:from-primary hover:to-primary/90 hover:text-primary-foreground hover:border-primary transition-all duration-500 rounded-2xl shadow-lg hover:shadow-xl transform hover:scale-[1.02]"
+            className="w-full h-12 font-semibold border-2 border-primary/30 hover:bg-primary hover:text-primary-foreground transition-colors duration-200 rounded-xl"
             asChild
           >
             <Link to={`/produto/${product.id}`}>

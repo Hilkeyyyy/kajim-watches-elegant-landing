@@ -47,7 +47,7 @@ export const usePerformanceMonitor = (componentName: string, threshold = 16) => 
         memoryUsage: (performance as any).memory?.usedJSHeapSize
       };
     });
-  });
+  }, []); // Fixed: added empty dependency array
 
   // Mark render start
   renderStartTime.current = performance.now();
